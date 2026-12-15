@@ -1,4 +1,4 @@
-"""promptstrata: レイヤー YAML からカスタマーサポート AI のシステムプロンプトを合成する。"""
+"""promptstrata: レイヤー YAML からAI エージェントのシステムプロンプトを合成する。"""
 
 from __future__ import annotations
 
