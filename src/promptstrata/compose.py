@@ -30,7 +30,7 @@ __all__ = ["BuildError", "BuiltPrompt", "PromptSet", "SourceRef"]
 _PRIORITY_ORDER: tuple[tuple[str, str], ...] = (
     ("governance", "禁止事項（ガバナンス）"),
     ("channel", "チャネルの制約"),
-    ("procedure", "業務手順"),
+    ("procedure", "手順"),
     ("role", "役割"),
     ("vocabulary", "語彙"),
 )
@@ -178,7 +178,7 @@ def _render_vocabulary(vocabulary: Vocabulary | None) -> str:
                 f"  - {misheard}と書き起こされることがあるが、いずれも {term.canonical} のこと"
             )
     body = "\n".join(lines)
-    return f"## 語彙\n\nこの窓口で扱う用語。表記はここに書いた形に揃える。\n\n{body}"
+    return f"## 語彙\n\n扱う用語。表記はここに書いた形に揃える。\n\n{body}"
 
 
 def _render_procedure(procedure: Procedure) -> str:
@@ -228,9 +228,9 @@ def _render_governance(governance: Governance | None) -> str:
             if e.say:
                 line += f"（「{e.say}」と伝える）"
             lines.append(line)
-        blocks.append("引き継ぎ:\n" + "\n".join(lines))
+        blocks.append("自分で判断せず、次の対応をとる場面:\n" + "\n".join(lines))
     if governance.out_of_scope:
-        blocks.append(f"範囲外の問い合わせには次のように答える:\n{governance.out_of_scope}")
+        blocks.append(f"扱う範囲の外の依頼には次のように答える:\n{governance.out_of_scope}")
     if not blocks:
         return ""
     return "## 禁止事項\n\n" + "\n\n".join(blocks)

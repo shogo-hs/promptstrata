@@ -64,6 +64,27 @@ def test_precedence_lists_only_present_layers(tmp_path: Path) -> None:
     assert numbered == ["1. 禁止事項（ガバナンス）", "2. 役割"]
 
 
+def test_fixed_wording_does_not_assume_customer_support(tmp_path: Path) -> None:
+    # ライブラリが足す定型文に CS 固有の語を入れない（ADR 0010）
+    write(tmp_path, "vocabulary.yaml", "kind: vocabulary\nterms:\n  - canonical: relkb\n")
+    write(
+        tmp_path,
+        "governance.yaml",
+        "kind: governance\nescalation:\n  - when: 判断が要る\n    action: 利用者に聞く\n"
+        "out_of_scope: 扱っていません。\n",
+    )
+    procedure = "kind: procedure\nname: research\nsteps: [調べる]\n"
+    write(tmp_path, "procedures/research.yaml", procedure)
+    text = PromptSet.load(tmp_path).build(procedures=["research"]).text
+
+    assert "扱う用語。表記はここに書いた形に揃える。" in text
+    assert "自分で判断せず、次の対応をとる場面:\n- 判断が要る → 利用者に聞く" in text
+    assert "扱う範囲の外の依頼には次のように答える:\n扱っていません。" in text
+    assert "2. 手順" in text
+    for word in ("窓口", "問い合わせ", "引き継ぎ", "業務"):
+        assert word not in text
+
+
 def test_empty_layer_fields_are_dropped(tmp_path: Path) -> None:
     write(tmp_path, "role.yaml", "kind: role\nidentity: 担当者です。\n")
     text = PromptSet.load(tmp_path).build().text

@@ -1,6 +1,6 @@
 # CLAUDE.md — promptstrata
 
-カスタマーサポート AI エージェントのシステムプロンプトを、ロール・語彙・ガバナンス・
+AI エージェント（カスタマーサポートなど）のシステムプロンプトを、ロール・語彙・ガバナンス・
 チャネル・手順の5レイヤーの YAML から合成する Python ライブラリ。PyPI に `promptstrata`
 の名前で配布する。Python 3.11+ / uv / ruff / mypy strict / pytest。
 
